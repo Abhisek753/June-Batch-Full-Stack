@@ -2,9 +2,9 @@ const express=require("express");
 const route=express.Router();
 const bcrypt=require("bcryptjs");
 const User = require("../models/User");
-
+const jwt=require("jsonwebtoken")
 route.post("/register",async(req,res)=>{
-    const {username,email,password}=req.body;
+    const {username,email,password,role}=req.body;
    try{
       if(!username || !email || !password){
         return res.status(400).json({message:"please provide all fields"});
@@ -15,7 +15,7 @@ route.post("/register",async(req,res)=>{
       }
       const hashedPassword=await bcrypt.hash(password,10);
       const user= new User({
-        username,email,password:hashedPassword
+        username,email,password:hashedPassword,role
       });
       await user.save();
       res.status(201).json({message:"user registered successfully"});
@@ -40,9 +40,11 @@ route.post("/login",async(req,res)=>{
       if(!isMatch){
         return res.status(400).json({message:"invalid credentials"});
       }
-      res.status(200).json({message:"user logged in successfully",user:user});
+      const token =jwt.sign({id:user._id,role:user.role,username:user.username},process.env.JWT_SECRET,{ expiresIn: '1h' });
+      res.status(200).json({message:"user logged in successfully",user:user,token:token});
     }catch(error){
-        res.status(500).json({message:"error logging in user"});
+      console.log(error)
+        res.status(500).json({message:"error logging in user",error:error});
     }
 
 });
