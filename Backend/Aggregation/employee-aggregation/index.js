@@ -2,16 +2,16 @@
 require("dotenv").config();
 const express=require("express");
 const connectDB=require("./config/db");
-const employeeRoutes=require("./routes/employeeeStatsRoutes");
-// const projectRoutes=require("./routes/projectRoutes");
+const employeeStatsRoutes=require("./routes/employeeeStatsRoutes");
+const projectStatsRoutes=require("./routes/projectStatsRoutes");
 
 const app=express();
 app.use(express.json());
 
 connectDB();
 
-app.use("/api/employees/stats", employeeRoutes);
-// app.use("/api/projects/stats", projectRoutes);
+app.use("/api/employees/stats", employeeStatsRoutes);
+app.use("/api/projects/stats", projectStatsRoutes);
 
 const PORT=process.env.PORT || 5000;
 app.listen(PORT, () => {

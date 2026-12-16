@@ -7,7 +7,7 @@ const employeeSchema= new mongoose.Schema({
     salary:{type:Number,required:true},
     age:Number,
     gender:{type:String,enum:['Male','Female']},
-    skills:{String},
+    skills:[String],
     isActive:{type:Boolean,default:true},
     joiningDate:Date,
 },{timestamps:true});
